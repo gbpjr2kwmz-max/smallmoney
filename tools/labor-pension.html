@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勞保年金概算｜小錢大計劃</title><meta name="description" content="勞保老年年金概算">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 64 76" aria-hidden="true"><circle cx="32" cy="46" r="26" fill="none" stroke="#E8B04B" stroke-width="7"/><circle cx="32" cy="46" r="15" fill="none" stroke="#EDC983" stroke-width="2.5"/><path d="M31 22 C22 24 14 18 12 8 C22 6 30 12 31 22Z" fill="#1F4D3A"/><path d="M33 20 C34 10 42 3 52 2 C51 13 43 19 33 20Z" fill="#1F4D3A"/></svg>小錢大計劃</a><div class="links"><a href="../learn.html">小知識</a><a href="../tools.html">小工具</a><a href="../index.html#contact">聯絡</a></div></div></div>
+<div class="wrap"><div class="crumb"><a href="../tools.html">小工具</a> / 勞保年金概算</div><div class="article"><span class="chip">小錢算給你看｜退休</span>
+<h1>勞保年金，<em>每月大約領多少？</em></h1><p class="lead">填平均月投保薪資和年資，兩個公式一起算，系統取比較高的那個。</p>
+<label class="t">平均月投保薪資<span class="hint">以投保薪資最高的連續 60 個月平均計算，可到勞保局查詢</span></label>
+<div class="field"><input id="sal" type="number" inputmode="numeric" placeholder="40000"><span>元</span></div>
+<label class="t">保險年資<span class="hint">不滿一年的月數可以換成小數，例如 20 年 6 個月填 20.5</span></label>
+<div class="field"><input id="yr" type="number" inputmode="decimal" step="0.5" placeholder="30"><span>年</span></div>
+<label class="t">打算什麼時候領？</label>
+<select id="when"><option value="0">到法定請領年齡就領</option><option value="-1">提早 1 年</option><option value="-2">提早 2 年</option><option value="-3">提早 3 年</option><option value="-4">提早 4 年</option><option value="-5">提早 5 年</option><option value="1">延後 1 年</option><option value="2">延後 2 年</option><option value="3">延後 3 年</option><option value="4">延後 4 年</option><option value="5">延後 5 年</option></select>
+<div class="err" id="err"></div>
+<div class="res" id="res" style="display:none"></div>
+<div class="callout"><b>怎麼算的？</b><br>A 式：平均月投保薪資 × 年資 × 0.775% + 3,000<br>B 式：平均月投保薪資 × 年資 × 1.55%<br>兩個算出來取較高者。年資要滿 15 年才能請領老年年金；提早請領每提早 1 年減 4%，最多減 20%；延後每延後 1 年加 4%，最多加 20%。</div>
+<div class="callout">這是概算：實際金額會因投保薪資上限、年資計算、法規調整而不同，請以勞保局的試算與核定為準。法定請領年齡也在逐步調整（2026 年起為 65 歲），請依自己的出生年份確認。</div>
+<ul class="src"><li>勞動部／勞保局：老年年金給付公式與請領規定。</li><li>另參考媒體對公式的整理（中時、經理人月刊）。</li></ul>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW');
+function calc(){
+ const s=+$('sal').value,y=+$('yr').value,w=+$('when').value,r=$('res'),e=$('err');
+ if(!s||!y){r.style.display='none';e.textContent='';return}
+ if(y<15){r.style.display='none';e.textContent='年資未滿 15 年，不符合老年年金的請領條件（可能改請領一次金，請洽勞保局）。';return}
+ e.textContent='';
+ const a=s*y*0.00775+3000,b=s*y*0.0155,base=Math.max(a,b),f=1+Math.max(-0.2,Math.min(0.2,w*0.04)),fin=base*f;
+ r.style.display='block';
+ r.innerHTML=`<div>預估每月可領</div><div class="big">約 ${fmt(fin)} 元</div>
+ <div class="row"><span>A 式</span><b>${fmt(a)} 元</b></div>
+ <div class="row"><span>B 式</span><b>${fmt(b)} 元</b></div>
+ <div class="row"><span>取較高者</span><b>${fmt(base)} 元</b></div>
+ <div class="row"><span>提早／延後調整</span><b>${w===0?'無':(w>0?'加':'減')+Math.abs(Math.round(Math.max(-0.2,Math.min(0.2,w*0.04))*100))+'%'}</b></div>`;
+}
+['sal','yr','when'].forEach(i=>$(i).addEventListener('input',calc));
+</script>
+<footer><div class="wrap"><b>@smallmoney.bigplan</b>　小錢大計劃｜Small Money, Big Plan<p class="disc">本站內容為一般性的理財與保險觀念分享，不針對特定個人，也不是購買任何商品的建議。試算結果僅供規劃參考；實際權益以各法規、保單條款及主管機關公告為準。</p></div></footer>
+</body></html>

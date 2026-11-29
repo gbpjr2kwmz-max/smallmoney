@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>房貸月付試算｜小錢大計劃</title><meta name="description" content="貸款金額、利率、年限，每月大約要繳多少。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 64 76" aria-hidden="true"><circle cx="32" cy="46" r="26" fill="none" stroke="#E8B04B" stroke-width="7"/><circle cx="32" cy="46" r="15" fill="none" stroke="#EDC983" stroke-width="2.5"/><path d="M31 22 C22 24 14 18 12 8 C22 6 30 12 31 22Z" fill="#1F4D3A"/><path d="M33 20 C34 10 42 3 52 2 C51 13 43 19 33 20Z" fill="#1F4D3A"/></svg>小錢大計劃</a><div class="links"><a href="../learn.html">小知識</a><a href="../tools.html">小工具</a><a href="../index.html#contact">聯絡</a></div></div></div>
+<div class="wrap"><div class="crumb"><a href="../tools.html">小工具</a> / 房貸月付試算</div><div class="article"><span class="chip">小錢算給你看｜房貸</span><h1>房貸月付試算</h1><p class="lead">貸款金額、利率、年限，每月大約要繳多少。</p><label class="t">貸款金額</label><div class="field"><input id="loan" type="number" inputmode="decimal"  placeholder="800"><span>萬元</span></div><label class="t">年利率<span class="hint">以銀行實際核貸利率為準</span></label><div class="field"><input id="rt" type="number" inputmode="decimal" step="0.01" placeholder="2.2"><span>%</span></div><label class="t">貸款年限</label><div class="field"><input id="yr" type="number" inputmode="decimal"  placeholder="30"><span>年</span></div><div class="err" id="err"></div><div class="res" id="res" style="display:none"></div><div class="callout">以「本息平均攤還」計算：每月還款額 = 貸款額 × 月利率 ×（1+月利率）^期數 ÷ ((1+月利率)^期數 − 1)。不含寬限期、利率調整、手續費。</div><div class="callout">試算只是概算，不代表實際結果，也不是任何商品或投資建議。</div></div></div><script>const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW');function calc(){const L=(+$('loan').value)*10000,rt=(+$('rt').value)/100,y=+$('yr').value,r=$('res');
+ if(!L||!y||isNaN(rt)){r.style.display='none';return}
+ const n=y*12,i=rt/12,m=i===0?L/n:L*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);
+ r.style.display='block';
+ r.innerHTML=`<div>每月約要繳</div><div class="big">${fmt(m)} 元</div><div class="row"><span>總共還款</span><b>${fmt(m*n)} 元</b></div><div class="row"><span>其中利息</span><b>${fmt(m*n-L)} 元</b></div>`}
+ ['loan','rt','yr'].forEach(i=>$(i).addEventListener('input',calc));</script>
+<footer><div class="wrap"><b>@smallmoney.bigplan</b>　小錢大計劃｜Small Money, Big Plan<p class="disc">本站內容為一般性的理財與保險觀念分享，不針對特定個人，也不是購買任何商品的建議。試算結果僅供規劃參考；實際權益以各法規、保單條款及主管機關公告為準。</p></div></footer>
+</body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>通膨購買力試算｜小錢大計劃</title><meta name="description" content="錢放著不動，未來買得到的東西會變少。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 64 76" aria-hidden="true"><circle cx="32" cy="46" r="26" fill="none" stroke="#E8B04B" stroke-width="7"/><circle cx="32" cy="46" r="15" fill="none" stroke="#EDC983" stroke-width="2.5"/><path d="M31 22 C22 24 14 18 12 8 C22 6 30 12 31 22Z" fill="#1F4D3A"/><path d="M33 20 C34 10 42 3 52 2 C51 13 43 19 33 20Z" fill="#1F4D3A"/></svg>小錢大計劃</a><div class="links"><a href="../learn.html">小知識</a><a href="../tools.html">小工具</a><a href="../index.html#contact">聯絡</a></div></div></div>
+<div class="wrap"><div class="crumb"><a href="../tools.html">小工具</a> / 通膨購買力試算</div><div class="article"><span class="chip">小錢算給你看｜觀念</span><h1>通膨購買力試算</h1><p class="lead">錢放著不動，未來買得到的東西會變少。</p><label class="t">現在的金額</label><div class="field"><input id="amt" type="number" inputmode="decimal"  placeholder="1000000"><span>元</span></div><label class="t">幾年後</label><div class="field"><input id="yr" type="number" inputmode="decimal"  placeholder="20"><span>年</span></div><label class="t">假設每年通膨率<span class="hint">這是「假設」，實際每年不同</span></label><div class="field"><input id="inf" type="number" inputmode="decimal" step="0.1" placeholder="2"><span>%</span></div><div class="err" id="err"></div><div class="res" id="res" style="display:none"></div><div class="callout">未來購買力 = 現在金額 ÷ (1 + 通膨率) ^ 年數；反過來，現在每月 3 萬的生活，未來要花的錢 = 3 萬 × (1 + 通膨率) ^ 年數。</div><div class="callout">試算只是概算，不代表實際結果，也不是任何商品或投資建議。</div></div></div><script>const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW');function calc(){const a=+$('amt').value,y=+$('yr').value,f=(+$('inf').value||0)/100,r=$('res');
+ if(!a||!y){r.style.display='none';return}
+ const g=Math.pow(1+f,y);r.style.display='block';
+ r.innerHTML=`<div>${y} 年後，這筆錢的購買力約等於現在的</div><div class="big">${fmt(a/g)} 元</div><div class="row"><span>縮水</span><b>${((1-1/g)*100).toFixed(1)}%</b></div><div class="row"><span>現在 ${fmt(a)} 元的東西，${y} 年後大約要</span><b>${fmt(a*g)} 元</b></div>`}
+ ['amt','yr','inf'].forEach(i=>$(i).addEventListener('input',calc));</script>
+<footer><div class="wrap"><b>@smallmoney.bigplan</b>　小錢大計劃｜Small Money, Big Plan<p class="disc">本站內容為一般性的理財與保險觀念分享，不針對特定個人，也不是購買任何商品的建議。試算結果僅供規劃參考；實際權益以各法規、保單條款及主管機關公告為準。</p></div></footer>
+</body></html>

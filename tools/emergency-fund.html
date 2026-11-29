@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>緊急預備金試算｜小錢大計劃</title><meta name="description" content="算出緊急預備金目標與所需時間">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 64 76" aria-hidden="true"><circle cx="32" cy="46" r="26" fill="none" stroke="#E8B04B" stroke-width="7"/><circle cx="32" cy="46" r="15" fill="none" stroke="#EDC983" stroke-width="2.5"/><path d="M31 22 C22 24 14 18 12 8 C22 6 30 12 31 22Z" fill="#1F4D3A"/><path d="M33 20 C34 10 42 3 52 2 C51 13 43 19 33 20Z" fill="#1F4D3A"/></svg>小錢大計劃</a><div class="links"><a href="../learn.html">小知識</a><a href="../tools.html">小工具</a><a href="../index.html#contact">聯絡</a></div></div></div>
+<div class="wrap"><div class="crumb"><a href="../tools.html">小工具</a> / 緊急預備金</div><div class="article"><span class="chip">小錢算給你看｜存錢</span>
+<h1>緊急預備金，<em>該存多少？</em></h1><p class="lead">回答 5 個問題，算出你的目標金額，還有大概要存多久。</p>
+<label class="t">每月必要支出<span class="hint">房租／房貸、吃、交通、保費、水電網路，不含娛樂</span></label>
+<div class="field"><input id="cost" type="number" inputmode="numeric" placeholder="30000"><span>元／月</span></div>
+<label class="t">收入穩定嗎？</label>
+<select id="inc"><option value="s">穩定（固定月薪）</option><option value="u">不太穩定（業績制、接案、約聘）</option></select>
+<label class="t">有人要靠你養嗎？<span class="hint">孩子、父母、貸款共同負擔者</span></label>
+<select id="fam"><option value="n">沒有</option><option value="y">有</option></select>
+<label class="t">目前已經存了多少？</label>
+<div class="field"><input id="have" type="number" inputmode="numeric" placeholder="50000"><span>元</span></div>
+<label class="t">每月打算存多少？</label>
+<div class="field"><input id="save" type="number" inputmode="numeric" placeholder="8000"><span>元／月</span></div>
+<div class="err" id="err"></div>
+<div class="res" id="res" style="display:none"></div>
+<div class="callout"><b>怎麼算的？</b><br>收入穩定的人，常見建議是 3～6 個月支出；收入不穩定，建議 6～12 個月。有人要養的話，我們把下限拉到 6 個月。這是常見的經驗法則，不是硬性標準，你可以依自己的狀況調整。</div>
+<ul class="src"><li>參考：<a href="https://www.businessweekly.com.tw">商業周刊</a>、<a href="https://www.vocus.cc">vocus</a>、經理人月刊等理財文章對緊急預備金月數的整理。</li></ul>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW');
+function ym(m){m=Math.ceil(m);const y=Math.floor(m/12),r=m%12;return (y?y+' 年 ':'')+(r?r+' 個月':'')||'0 個月'}
+function calc(){
+ const c=+$('cost').value,h=+$('have').value||0,s=+$('save').value||0;
+ const r=$('res');
+ if(!c||c<=0){r.style.display='none';$('err').textContent='';return}
+ let lo=3,hi=6; if($('inc').value==='u'){lo=6;hi=12}
+ if($('fam').value==='y'){lo=Math.max(lo,6);hi=Math.max(hi,12)}
+ const tl=c*lo,th=c*hi,run=h/c;
+ const need=t=>t<=h?'已達標':(s>0?ym((t-h)/s):'請輸入每月存款');
+ r.style.display='block';
+ r.innerHTML=`<div>你的目標範圍</div><div class="big">${fmt(tl)} ～ ${fmt(th)} 元</div>
+ <div class="row"><span>建議月數</span><b>${lo}～${hi} 個月</b></div>
+ <div class="row"><span>目前可撐</span><b>${run.toFixed(1)} 個月</b></div>
+ <div class="row"><span>存到低標（${lo} 個月）</span><b>${need(tl)}</b></div>
+ <div class="row"><span>存到高標（${hi} 個月）</span><b>${need(th)}</b></div>`;
+}
+['cost','inc','fam','have','save'].forEach(i=>$(i).addEventListener('input',calc));
+</script>
+<footer><div class="wrap"><b>@smallmoney.bigplan</b>　小錢大計劃｜Small Money, Big Plan<p class="disc">本站內容為一般性的理財與保險觀念分享，不針對特定個人，也不是購買任何商品的建議。試算結果僅供規劃參考；實際權益以各法規、保單條款及主管機關公告為準。</p></div></footer>
+</body></html>

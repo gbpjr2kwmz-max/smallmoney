@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定期定額存錢試算｜小錢大計劃</title><meta name="description" content="每月固定存一筆，幾年後大約有多少。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body>
+<div class="nav"><div class="wrap"><a class="brand" href="../index.html"><svg class="logo" viewBox="0 0 64 76" aria-hidden="true"><circle cx="32" cy="46" r="26" fill="none" stroke="#E8B04B" stroke-width="7"/><circle cx="32" cy="46" r="15" fill="none" stroke="#EDC983" stroke-width="2.5"/><path d="M31 22 C22 24 14 18 12 8 C22 6 30 12 31 22Z" fill="#1F4D3A"/><path d="M33 20 C34 10 42 3 52 2 C51 13 43 19 33 20Z" fill="#1F4D3A"/></svg>小錢大計劃</a><div class="links"><a href="../learn.html">小知識</a><a href="../tools.html">小工具</a><a href="../index.html#contact">聯絡</a></div></div></div>
+<div class="wrap"><div class="crumb"><a href="../tools.html">小工具</a> / 定期定額存錢試算</div><div class="article"><span class="chip">小錢算給你看｜存錢</span><h1>定期定額存錢試算</h1><p class="lead">每月固定存一筆，幾年後大約有多少。</p><label class="t">每月存</label><div class="field"><input id="pm" type="number" inputmode="decimal"  placeholder="5000"><span>元</span></div><label class="t">存幾年</label><div class="field"><input id="yr" type="number" inputmode="decimal"  placeholder="10"><span>年</span></div><label class="t">假設年報酬率<span class="hint">這是「假設」，不是保證，實際可能更高或更低</span></label><div class="field"><input id="rt" type="number" inputmode="decimal" step="0.1" placeholder="3"><span>%</span></div><label class="t">一開始已有</label><div class="field"><input id="p0" type="number" inputmode="decimal"  placeholder="0"><span>元</span></div><div class="err" id="err"></div><div class="res" id="res" style="display:none"></div><div class="callout">用「每月複利」計算：每月存入的錢，從存入的下一個月開始依月利率（年報酬率 ÷ 12）計息。報酬率 0% 時，結果就是你存進去的本金。</div><div class="callout">試算只是概算，不代表實際結果，也不是任何商品或投資建議。</div></div></div><script>const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('zh-TW');function calc(){const pm=+$('pm').value,y=+$('yr').value,rt=(+$('rt').value||0)/100,p0=+$('p0').value||0,r=$('res');
+ if(!pm||!y){r.style.display='none';return}
+ const n=Math.round(y*12),i=rt/12;let v=p0;for(let k=0;k<n;k++){v=v*(1+i)+pm}
+ const prin=p0+pm*n;r.style.display='block';
+ r.innerHTML=`<div>約可累積</div><div class="big">${fmt(v)} 元</div><div class="row"><span>你存進去的本金</span><b>${fmt(prin)} 元</b></div><div class="row"><span>利息／報酬（假設）</span><b>${fmt(v-prin)} 元</b></div>`}
+ ['pm','yr','rt','p0'].forEach(i=>$(i).addEventListener('input',calc));</script>
+<footer><div class="wrap"><b>@smallmoney.bigplan</b>　小錢大計劃｜Small Money, Big Plan<p class="disc">本站內容為一般性的理財與保險觀念分享，不針對特定個人，也不是購買任何商品的建議。試算結果僅供規劃參考；實際權益以各法規、保單條款及主管機關公告為準。</p></div></footer>
+</body></html>
