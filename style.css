@@ -13,6 +13,8 @@ a{color:var(--green)}
 .nav .links a{text-decoration:none;color:var(--muted);font-weight:500}
 .nav .links a:hover{color:var(--green)}
 .hero{padding:44px 0 26px}
+.heroflex{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.htext{flex:999 1 340px;min-width:0}.himg{flex:1 1 220px;max-width:320px;margin:0 auto}.himg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 8px var(--gold-soft)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}.person{background:var(--card);border:2px solid #4a3f37;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:4px 5px 0 #e2d9c6}.face{width:84px;height:84px;border-radius:50%;background:var(--gold-soft);flex:0 0 auto;overflow:hidden;border:3px solid var(--gold)}.face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.person b{display:block;font-size:19px}.person span{font-size:14px;color:var(--muted)}
 .chip{display:inline-block;background:var(--gold);color:var(--green);font-weight:700;font-size:14px;padding:5px 14px;border-radius:999px}
 h1{font-size:clamp(30px,8vw,44px);line-height:1.2;margin:14px 0 12px;font-weight:900}
 h1 em,h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--gold-soft) 62%);color:var(--green)}
