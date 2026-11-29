@@ -66,3 +66,5 @@ label.t{display:block;font-weight:700;margin:16px 0 2px}
 .res .row:last-child{border:0}
 .err{color:var(--red);font-size:14px;min-height:1.2em}
 select{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff;width:100%}
+
+.himg img{max-width:100%;height:auto;display:block}
